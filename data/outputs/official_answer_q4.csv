@@ -1,0 +1,3 @@
+question_number,question,period,avg_gmv,unit,order_count
+Q4,Average GMV order value for night and day orders,night,489.14,INR,23876
+Q4,Average GMV order value for night and day orders,day,569.51,INR,149679

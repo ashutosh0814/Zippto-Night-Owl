@@ -1,0 +1,9 @@
+city,period,order_count,avg_gmv,avg_contribution,total_contribution,total_gmv
+Bengaluru,night,9386,503.15,0.83,7791.59,4722609.9
+Bengaluru,standard,97749,572.46,96.45,9428032.03,55957566.39
+Gurugram,night,4817,498.86,-52.57,-253227.22,2403000.63
+Gurugram,standard,51955,574.88,96.96,5037479.78,29867773.22
+Hyderabad,night,4747,500.11,-53.23,-252662.02,2374020.82
+Hyderabad,standard,51297,572.17,96.35,4942626.56,29350518.15
+Mumbai,night,8339,497.61,-7.53,-62761.67,4149602.83
+Mumbai,standard,88691,572.84,96.53,8561344.94,50806114.26

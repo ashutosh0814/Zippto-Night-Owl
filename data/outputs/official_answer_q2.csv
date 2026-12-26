@@ -1,0 +1,5 @@
+question_number,question,city,net_gmv,unit,city_rank
+Q2,"Net GMV by city since launch (Delivered - Refunds, DENSE_RANK)",Bengaluru,32096557.7,INR,1
+Q2,"Net GMV by city since launch (Delivered - Refunds, DENSE_RANK)",Mumbai,29140500.69,INR,2
+Q2,"Net GMV by city since launch (Delivered - Refunds, DENSE_RANK)",Gurugram,17008366.71,INR,3
+Q2,"Net GMV by city since launch (Delivered - Refunds, DENSE_RANK)",Hyderabad,16796163.17,INR,4

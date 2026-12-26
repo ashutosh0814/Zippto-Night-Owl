@@ -1,0 +1,2 @@
+question_number,question,answer,unit,customers_with_night_orders,repeat_night_customers
+Q8,Night repeat rate (customers with ≥2 night orders / customers with ≥1 night order),58.48,percent,10833,6335.0

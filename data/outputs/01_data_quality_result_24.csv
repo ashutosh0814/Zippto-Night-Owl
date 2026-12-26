@@ -1,0 +1,6 @@
+is_test,status,order_count,unique_order_ids
+True,CANCELLED,31,30
+True,DELIVERED,886,870
+False,CANCELLED,8762,8661
+False,DELIVERED,320442,316981
+False,REFUNDED,10128,10005

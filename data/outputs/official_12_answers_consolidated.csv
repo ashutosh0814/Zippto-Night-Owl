@@ -1,0 +1,13 @@
+question_id,question,answer_value,unit,details
+Q1,Total cleaned delivered orders across all 16 weeks,"173,555",orders,
+Q2,"Net GMV by city (Delivered - Refunds, ranked)","₹95,041,588.27",INR (total),"Bengaluru: ₹32,096,557.70 (Rank 1); Mumbai: ₹29,140,500.69 (Rank 2); Gurugram: ₹17,008,366.71 (Rank 3); Hyderabad: ₹16,796,163.17 (Rank 4)"
+Q3,Percentage of orders that are night orders,13.76%,percent,"23,876 night orders out of 173,555 total"
+Q4,Average GMV: Night vs Day,Night: ₹489.14 | Day: ₹569.51,INR per order,Difference: ₹-80.37 (-14.1%)
+Q5,On-time delivery rate: Night vs Day,Night: 78.84% | Day: 67.31%,percent,Night outperforms day by 11.53 percentage points
+Q6,Contribution margin per order: Night vs Day,Night: ₹-34.11 | Day: ₹95.74,INR per order,Night loses ₹34.11 per order; Day earns ₹95.74
+Q7,City with worst night performance,Hyderabad,city name,"Avg contribution: ₹-72.71 per order (4,111 orders)"
+Q8,Night order repeat rate (customers with 2+ night orders),58.48%,percent,"6,335 repeat out of 10,833 customers"
+Q9,Refund rate: Night vs Day,Night: 2.65% | Day: 1.84%,percent,Night refund rate is 44.0% higher than day
+Q10,Duplicate order records removed during cleaning,"3,702",records,"From 340,249 raw → 316,981 cleaned (1.09% duplicates)"
+Q11,UTC timestamps normalized to IST,"102,224",records,"Source: legacy_pos system (timestamps ending in 'Z'), normalized during cleaning phase"
+Q12,Free delivery experiment lift in night orders per user,+13.51%,percent lift,Free delivery: 0.6043 vs Control: 0.5323 orders/user

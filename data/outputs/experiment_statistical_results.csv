@@ -1,0 +1,12 @@
+Metric,Treatment,Control,Absolute Diff,Relative Lift %,95% CI,P-value,Significant
+Night Orders per Assigned User,0.6043,0.5323,0.0719,13.51%,"[0.0496, 0.0953]",0.0000,✓
+Night Conversion Rate,26.13%,25.46%,0.67pp,2.63%,"[-0.17, 1.51]pp",0.1172,✗
+Total Orders per Assigned User,4.1957,4.0682,0.1275,3.13%,"[0.0580, 0.1924]",0.0001,✓
+Overall Conversion Rate,89.50%,89.46%,0.04pp,0.05%,"[-0.55, 0.63]pp",0.8909,✗
+Day Orders per Assigned User,3.5914,3.5359,0.0555,1.57%,"[-0.0055, 0.1137]",0.0633,✗
+Night GMV per Assigned User,295.9164,260.0463,35.8701,13.79%,"[24.5324, 47.6342]",0.0000,✓
+Total GMV per Assigned User,2344.1059,2270.9229,73.1830,3.22%,"[33.1178, 110.8531]",0.0002,✓
+Night Contribution Margin per Assigned User,-26.8115,-11.9005,-14.9110,125.30%,"[-16.4264, -13.4473]",0.0000,✓
+Total Contribution Margin per Assigned User,315.0649,328.5949,-13.5299,-4.12%,"[-19.8736, -7.4603]",0.0000,✓
+Night Repeat Purchase Rate,16.00%,14.16%,1.84pp,13.03%,"[1.16, 2.53]pp",0.0000,✓
+Overall Repeat Purchase Rate,75.56%,75.45%,0.11pp,0.15%,"[-0.71, 0.93]pp",0.7941,✗

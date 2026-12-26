@@ -1,0 +1,6 @@
+check_name,expected,actual,status
+Order Count Check,316981,317430,✗ FAIL
+Night Order Count,27289,27738,✗ FAIL
+Total GMV Preservation,179631206.20,179851119.78,✗ FAIL
+Night-Enabled Stores,16,16,✓ PASS
+Store-Night Records Created,All dates covered,912,✓ Created

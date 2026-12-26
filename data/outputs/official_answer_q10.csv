@@ -1,0 +1,2 @@
+question_number,question,answer,unit,raw_order_count,cleaned_order_count,duplicates_removed
+Q10,Number of duplicate order rows removed during cleaning,3702,rows,340249,316981,3702

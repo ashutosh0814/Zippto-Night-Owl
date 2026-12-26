@@ -1,0 +1,4 @@
+status,total_rows,unique_order_ids,test_orders,refund_rows
+DELIVERED,321328,317851,886.0,0.0
+REFUNDED,10128,10005,0.0,10128.0
+CANCELLED,8793,8691,31.0,0.0

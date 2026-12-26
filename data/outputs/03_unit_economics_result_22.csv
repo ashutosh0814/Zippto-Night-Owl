@@ -1,0 +1,2 @@
+total_orders,night_orders,standard_orders,total_goods_margin_revenue,total_delivery_fee_revenue,total_net_revenue,total_rider_cost,total_packaging_cost,total_variable_costs,total_night_store_fixed_cost,total_all_costs,total_contribution_margin,avg_contribution_margin_per_order,overall_contribution_margin_pct
+317430,27738.0,289692.0,38750716.4,4659830.0,43410546.4,11695292.0,2222010.0,13917302.0,2097600.0,16014902.0,27395644.39999985,86.30452194184497,63.1082690081041

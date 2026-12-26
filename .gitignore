@@ -1,0 +1,127 @@
+# Zippto Night Owl - Git Ignore
+# Exclude sensitive data, PII, and large files
+
+# ====================
+# RAW DATA (DO NOT COMMIT)
+# ====================
+# Potentially proprietary assessment data
+data/raw/*.csv
+data/raw/*.json
+data/raw/*.xlsx
+data/raw/*.parquet
+
+# ====================
+# PROCESSED DATABASE
+# ====================
+# Large database file (316,981 rows)
+data/processed/*.duckdb
+data/processed/*.db
+
+# ====================
+# LARGE OUTPUTS
+# ====================
+# Individual order-level data
+data/outputs/cleaned_orders.parquet
+data/outputs/user_level_experiment.parquet
+data/outputs/*_full.csv
+
+# ====================
+# PYTHON
+# ====================
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# Virtual environments
+.venv/
+venv/
+ENV/
+env/
+.virtualenvs/
+
+# Distribution / packaging
+dist/
+build/
+*.egg-info/
+.eggs/
+
+# Jupyter Notebook checkpoints
+.ipynb_checkpoints/
+
+# pytest cache
+.pytest_cache/
+*.pytest_cache
+
+# ====================
+# IDE
+# ====================
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# ====================
+# LOGS
+# ====================
+*.log
+logs/
+*.out
+*.err
+
+# ====================
+# TEMPORARY FILES
+# ====================
+tmp/
+temp/
+*.tmp
+*.bak
+*.backup
+
+# ====================
+# SYSTEM FILES
+# ====================
+Thumbs.db
+.DS_Store
+desktop.ini
+
+# ====================
+# SECRETS & CREDENTIALS
+# ====================
+.env
+.env.local
+secrets.json
+credentials.json
+*.key
+*.pem
+
+# ====================
+# SAFE TO COMMIT
+# ====================
+# These aggregated outputs are OK (no PII)
+!data/outputs/official_12_answers_consolidated.csv
+!data/outputs/experiment_statistical_results.csv
+!data/outputs/weekly_experiment_metrics.csv
+!data/outputs/unit_economics.csv
+
+# SQL scripts (business logic)
+!sql/*.sql
+
+# Python modules (orchestration)
+!src/*.py
+
+# Dashboard (visualization)
+!dashboard/**
+
+# Reports (documentation)
+!reports/**
+!audit/**
+!docs/**
+
+# Root documentation
+!README.md
+!LICENSE
+!requirements.txt

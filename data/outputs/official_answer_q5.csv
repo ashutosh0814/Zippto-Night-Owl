@@ -1,0 +1,3 @@
+question_number,question,period,ontime_percentage,unit,total_orders,ontime_orders
+Q5,On-time delivery percentage for night and day,night,78.84,percent,23876,18824.0
+Q5,On-time delivery percentage for night and day,day,67.31,percent,149679,100745.0

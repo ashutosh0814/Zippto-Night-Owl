@@ -1,0 +1,4 @@
+question_number,question,experiment_group,avg_night_orders_per_user,unit,total_users,total_night_orders
+Q12,Experiment: Night orders per assigned user (free_delivery vs control) with % lift,free_delivery,0.6043,orders per user,21098,12749.0
+Q12,Experiment: Night orders per assigned user (free_delivery vs control) with % lift,control,0.5323,orders per user,20902,11127.0
+Q12,Percentage lift (treatment vs control),free_delivery vs control,13.51,percent,,

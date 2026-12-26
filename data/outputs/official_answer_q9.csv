@@ -1,0 +1,3 @@
+question_number,question,period,refund_rate,unit,delivered_gmv,refunded_gmv
+Q9,Refund rate for night and day (Refunded GMV / Delivered GMV),night,2.65,percent,11678733.01,309864.32
+Q9,Refund rate for night and day (Refunded GMV / Delivered GMV),day,1.84,percent,85244043.88,1571324.3

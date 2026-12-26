@@ -1,0 +1,3 @@
+order_period,order_count,total_goods_margin_revenue,total_delivery_fee_revenue,total_net_revenue,avg_net_revenue_per_order,total_rider_cost,total_packaging_cost,total_night_store_cost,total_all_costs,avg_rider_cost_per_order,avg_packaging_cost_per_order,avg_night_store_cost_per_order,total_contribution_margin,avg_contribution_margin_per_order,contribution_margin_pct
+night,27738,2982771.0924,343960.0,3326731.0924,119.93406490734732,1608804.0,194166.0,2097599.999999985,3900569.9999999898,58.0,7.0,75.62189054726315,-573838.9075999993,-20.687825639916337,-17.249332502736653
+standard,289692,35767945.3076,4315870.0,40083815.3076,138.36700808997142,10086488.0,2027844.0,0.0,12114332.0,34.817972191154745,7.0,0.0,27969483.3075998,96.54903589881599,69.77749770815034
