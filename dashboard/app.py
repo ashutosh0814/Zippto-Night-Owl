@@ -163,7 +163,7 @@ st.markdown("""
         height: 50px;
         background: transparent;
         border-radius: 8px;
-        color: #E6EDF3 !important;
+        color: #FFFFFF !important;
         font-weight: 600;
         transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
         border: none;
@@ -177,17 +177,32 @@ st.markdown("""
     
     .stTabs [aria-selected="true"] {
         background: linear-gradient(135deg, var(--accent-primary) 0%, var(--accent-secondary) 100%);
-        color: white !important;
+        color: #FFFFFF !important;
         box-shadow: 0 4px 12px rgba(88, 166, 255, 0.3);
     }
     
-    /* Tab text - force white color */
-    .stTabs [data-baseweb="tab"] button {
-        color: #E6EDF3 !important;
+    /* Tab text - force bright white color on all parts */
+    .stTabs [data-baseweb="tab"] button,
+    .stTabs [data-baseweb="tab"] button div,
+    .stTabs [data-baseweb="tab"] button p,
+    .stTabs [data-baseweb="tab"] span,
+    .stTabs [data-baseweb="tab"] div {
+        color: #FFFFFF !important;
     }
     
-    .stTabs [aria-selected="true"] button {
-        color: white !important;
+    .stTabs [aria-selected="true"] button,
+    .stTabs [aria-selected="true"] button div,
+    .stTabs [aria-selected="true"] button p,
+    .stTabs [aria-selected="true"] span,
+    .stTabs [aria-selected="true"] div {
+        color: #FFFFFF !important;
+    }
+    
+    /* Hover state text */
+    .stTabs [data-baseweb="tab"]:hover button,
+    .stTabs [data-baseweb="tab"]:hover span,
+    .stTabs [data-baseweb="tab"]:hover div {
+        color: #58A6FF !important;
     }
     
     .stTabs [data-baseweb="tab-panel"] {
