@@ -25,156 +25,388 @@ st.set_page_config(
     page_title="Zippto Night Owl | Business Intelligence",
     page_icon="🦉",
     layout="wide",
-    initial_sidebar_state="expanded"
+    initial_sidebar_state="expanded",
+    menu_items={
+        'About': "Zippto Night Owl Analysis Dashboard - SQL-First Architecture"
+    }
 )
 
 # =============================================================================
-# CUSTOM STYLING
+# CUSTOM STYLING - DARK THEME
 # =============================================================================
 
 st.markdown("""
 <style>
-    /* Main headers */
+    /* ===== DARK THEME BASE ===== */
+    :root {
+        --bg-primary: #0E1117;
+        --bg-secondary: #161B22;
+        --bg-tertiary: #1C2128;
+        --text-primary: #E6EDF3;
+        --text-secondary: #8B949E;
+        --accent-primary: #58A6FF;
+        --accent-secondary: #1F6FEB;
+        --success: #3FB950;
+        --warning: #D29922;
+        --danger: #F85149;
+        --border: #30363D;
+    }
+    
+    /* Main app background */
+    .stApp {
+        background: linear-gradient(135deg, #0E1117 0%, #161B22 100%);
+    }
+    
+    /* Sidebar styling */
+    [data-testid="stSidebar"] {
+        background: linear-gradient(180deg, #161B22 0%, #1C2128 100%);
+        border-right: 1px solid var(--border);
+    }
+    
+    [data-testid="stSidebar"] .stMarkdown {
+        color: var(--text-primary);
+    }
+    
+    /* Sidebar header */
+    [data-testid="stSidebar"] h1, 
+    [data-testid="stSidebar"] h2,
+    [data-testid="stSidebar"] h3 {
+        color: var(--accent-primary) !important;
+        font-weight: 700;
+        letter-spacing: -0.5px;
+    }
+    
+    /* Sidebar multiselect */
+    [data-testid="stSidebar"] .stMultiSelect {
+        background: var(--bg-tertiary);
+        border-radius: 8px;
+        border: 1px solid var(--border);
+    }
+    
+    /* Sidebar radio buttons */
+    [data-testid="stSidebar"] .stRadio > label {
+        color: var(--text-primary) !important;
+        font-weight: 500;
+    }
+    
+    [data-testid="stSidebar"] .stRadio [data-baseweb="radio"] {
+        background: var(--bg-tertiary);
+    }
+    
+    /* Info boxes in sidebar */
+    [data-testid="stSidebar"] .stAlert {
+        background: rgba(88, 166, 255, 0.1);
+        border-left: 3px solid var(--accent-primary);
+        color: var(--text-primary);
+        border-radius: 8px;
+    }
+    
+    /* ===== HEADERS ===== */
     .dashboard-title {
-        font-size: 3rem;
-        font-weight: 800;
-        color: #1a1a2e;
-        text-align: center;
-        margin-bottom: 0;
-        padding: 1rem 0;
-        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        font-size: 3.5rem;
+        font-weight: 900;
+        background: linear-gradient(135deg, #58A6FF 0%, #1F6FEB 50%, #8B5CF6 100%);
         -webkit-background-clip: text;
         -webkit-text-fill-color: transparent;
+        text-align: center;
+        margin-bottom: 0.5rem;
+        letter-spacing: -2px;
+        animation: fadeInDown 0.8s ease-out;
     }
+    
     .dashboard-subtitle {
-        font-size: 1.2rem;
-        color: #666;
+        font-size: 1.1rem;
+        color: var(--text-secondary);
         text-align: center;
         margin-bottom: 2rem;
+        font-weight: 400;
     }
+    
     .section-header {
         font-size: 2rem;
         font-weight: 700;
-        color: #2c3e50;
-        margin-top: 3rem;
+        color: var(--text-primary);
+        margin-top: 2rem;
         margin-bottom: 1.5rem;
-        padding-bottom: 0.5rem;
-        border-bottom: 3px solid #667eea;
+        padding-bottom: 0.75rem;
+        border-bottom: 2px solid var(--accent-primary);
+        letter-spacing: -0.5px;
     }
+    
     .sub-section-header {
         font-size: 1.5rem;
         font-weight: 600;
-        color: #34495e;
+        color: var(--accent-primary);
         margin-top: 2rem;
         margin-bottom: 1rem;
     }
     
-    /* Metric cards */
+    /* ===== TABS ===== */
+    .stTabs [data-baseweb="tab-list"] {
+        gap: 8px;
+        background: var(--bg-secondary);
+        padding: 8px;
+        border-radius: 12px;
+        border: 1px solid var(--border);
+    }
+    
+    .stTabs [data-baseweb="tab"] {
+        height: 50px;
+        background: transparent;
+        border-radius: 8px;
+        color: var(--text-secondary);
+        font-weight: 600;
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        border: none;
+    }
+    
+    .stTabs [data-baseweb="tab"]:hover {
+        background: rgba(88, 166, 255, 0.1);
+        color: var(--accent-primary);
+        transform: translateY(-2px);
+    }
+    
+    .stTabs [aria-selected="true"] {
+        background: linear-gradient(135deg, var(--accent-primary) 0%, var(--accent-secondary) 100%);
+        color: white !important;
+        box-shadow: 0 4px 12px rgba(88, 166, 255, 0.3);
+    }
+    
+    .stTabs [data-baseweb="tab-panel"] {
+        padding-top: 2rem;
+    }
+    
+    /* ===== METRIC CARDS ===== */
     .metric-container {
-        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        background: linear-gradient(135deg, var(--bg-secondary) 0%, var(--bg-tertiary) 100%);
         padding: 1.5rem;
-        border-radius: 15px;
-        box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        border-radius: 16px;
+        border: 1px solid var(--border);
+        box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
         text-align: center;
         margin-bottom: 1rem;
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
     }
+    
+    .metric-container:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 8px 24px rgba(88, 166, 255, 0.2);
+        border-color: var(--accent-primary);
+    }
+    
     .metric-label {
-        color: #fff;
-        font-size: 0.9rem;
+        color: var(--text-secondary);
+        font-size: 0.85rem;
         font-weight: 600;
         text-transform: uppercase;
-        letter-spacing: 1px;
+        letter-spacing: 1.5px;
         margin-bottom: 0.5rem;
     }
+    
     .metric-value {
-        color: #fff;
+        color: var(--accent-primary);
         font-size: 2.5rem;
         font-weight: 800;
         margin: 0.5rem 0;
+        text-shadow: 0 0 20px rgba(88, 166, 255, 0.3);
     }
+    
     .metric-delta {
-        color: #fff;
-        font-size: 1rem;
+        color: var(--text-secondary);
+        font-size: 0.95rem;
         font-weight: 500;
         opacity: 0.9;
     }
     
-    /* Insight boxes */
+    /* ===== INSIGHT BOXES ===== */
     .insight-box {
-        background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        background: linear-gradient(135deg, #1F6FEB 0%, #8B5CF6 100%);
         color: white;
-        padding: 1.5rem;
-        border-radius: 15px;
+        padding: 1.75rem;
+        border-radius: 16px;
         margin: 1.5rem 0;
-        box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+        box-shadow: 0 8px 24px rgba(31, 111, 235, 0.3);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        transition: all 0.3s ease;
     }
+    
+    .insight-box:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 12px 32px rgba(31, 111, 235, 0.4);
+    }
+    
     .insight-box h4 {
         margin-top: 0;
-        font-size: 1.3rem;
+        font-size: 1.4rem;
         font-weight: 700;
+        margin-bottom: 1rem;
     }
     
     .success-box {
-        background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+        background: linear-gradient(135deg, #238636 0%, #3FB950 100%);
         color: white;
-        padding: 1.5rem;
-        border-radius: 15px;
+        padding: 1.75rem;
+        border-radius: 16px;
         margin: 1.5rem 0;
-        box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+        box-shadow: 0 8px 24px rgba(63, 185, 80, 0.3);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        transition: all 0.3s ease;
     }
+    
+    .success-box:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 12px 32px rgba(63, 185, 80, 0.4);
+    }
+    
     .success-box h4 {
         margin-top: 0;
+        font-size: 1.4rem;
+        font-weight: 700;
+        margin-bottom: 1rem;
     }
     
     .warning-box {
-        background: linear-gradient(135deg, #f83600 0%, #fe8c00 100%);
+        background: linear-gradient(135deg, #BB4430 0%, #F85149 100%);
         color: white;
-        padding: 1.5rem;
-        border-radius: 15px;
+        padding: 1.75rem;
+        border-radius: 16px;
         margin: 1.5rem 0;
-        box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+        box-shadow: 0 8px 24px rgba(248, 81, 73, 0.3);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        transition: all 0.3s ease;
     }
+    
+    .warning-box:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 12px 32px rgba(248, 81, 73, 0.4);
+    }
+    
     .warning-box h4 {
         margin-top: 0;
+        font-size: 1.4rem;
+        font-weight: 700;
+        margin-bottom: 1rem;
     }
     
     .info-box {
-        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-        color: white;
-        padding: 1.5rem;
-        border-radius: 15px;
+        background: linear-gradient(135deg, var(--bg-secondary) 0%, var(--bg-tertiary) 100%);
+        color: var(--text-primary);
+        padding: 1.75rem;
+        border-radius: 16px;
         margin: 1.5rem 0;
-        box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+        box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
+        border: 1px solid var(--accent-primary);
+        transition: all 0.3s ease;
     }
+    
+    .info-box:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 24px rgba(88, 166, 255, 0.3);
+    }
+    
     .info-box h4 {
         margin-top: 0;
+        color: var(--accent-primary);
+        font-size: 1.4rem;
+        font-weight: 700;
+        margin-bottom: 1rem;
     }
     
-    /* Answer card */
+    /* ===== ANSWER CARDS ===== */
     .answer-card {
-        background: white;
-        border-left: 5px solid #667eea;
-        padding: 1rem 1.5rem;
-        margin: 0.5rem 0;
-        border-radius: 8px;
-        box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        background: linear-gradient(135deg, var(--bg-secondary) 0%, var(--bg-tertiary) 100%);
+        border-left: 4px solid var(--accent-primary);
+        padding: 1.25rem 1.75rem;
+        margin: 0.75rem 0;
+        border-radius: 12px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        border: 1px solid var(--border);
     }
+    
+    .answer-card:hover {
+        transform: translateX(4px);
+        box-shadow: 0 4px 16px rgba(88, 166, 255, 0.2);
+        border-left-width: 6px;
+    }
+    
     .answer-label {
         font-weight: 600;
-        color: #2c3e50;
+        color: var(--text-secondary);
         font-size: 0.9rem;
-    }
-    .answer-value {
-        font-size: 1.5rem;
-        font-weight: 700;
-        color: #667eea;
-        margin: 0.3rem 0;
+        margin-bottom: 0.5rem;
     }
     
-    /* Positive/Negative indicators */
-    .positive { color: #38ef7d; font-weight: 700; }
-    .negative { color: #f5576c; font-weight: 700; }
-    .neutral { color: #667eea; font-weight: 700; }
+    .answer-value {
+        font-size: 1.75rem;
+        font-weight: 700;
+        color: var(--accent-primary);
+        margin: 0.3rem 0;
+        text-shadow: 0 0 10px rgba(88, 166, 255, 0.2);
+    }
+    
+    /* ===== PLOTLY CHARTS ===== */
+    .js-plotly-plot {
+        border-radius: 12px;
+        background: var(--bg-secondary);
+        padding: 1rem;
+        border: 1px solid var(--border);
+    }
+    
+    /* ===== ANIMATIONS ===== */
+    @keyframes fadeInDown {
+        from {
+            opacity: 0;
+            transform: translateY(-20px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+    
+    @keyframes fadeIn {
+        from { opacity: 0; }
+        to { opacity: 1; }
+    }
+    
+    /* ===== COLOR INDICATORS ===== */
+    .positive { 
+        color: var(--success); 
+        font-weight: 700;
+        text-shadow: 0 0 10px rgba(63, 185, 80, 0.3);
+    }
+    
+    .negative { 
+        color: var(--danger); 
+        font-weight: 700;
+        text-shadow: 0 0 10px rgba(248, 81, 73, 0.3);
+    }
+    
+    .neutral { 
+        color: var(--accent-primary); 
+        font-weight: 700;
+    }
+    
+    /* ===== STREAMLIT OVERRIDES ===== */
+    .stMarkdown {
+        color: var(--text-primary);
+    }
+    
+    .stMarkdown h1, .stMarkdown h2, .stMarkdown h3 {
+        color: var(--text-primary);
+    }
+    
+    /* Divider */
+    hr {
+        border-color: var(--border);
+        margin: 2rem 0;
+    }
+    
+    /* Smooth transitions for everything */
+    * {
+        transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease;
+    }
 </style>
 """, unsafe_allow_html=True)
 
@@ -268,30 +500,51 @@ def main():
     st.markdown("---")
     
     # =================================================================
-    # SIDEBAR CONTROLS
+    # SIDEBAR CONTROLS - DARK THEME
     # =================================================================
     
-    st.sidebar.header("📊 Dashboard Controls")
-    st.sidebar.markdown("---")
-    
-    # City filter
-    cities = data['city_distribution']['city'].unique().tolist()
-    selected_cities = st.sidebar.multiselect(
-        "🏙️ Filter by City",
-        options=cities,
-        default=cities
-    )
-    
-    # Period filter
-    period_filter = st.sidebar.radio(
-        "⏰ Time Period",
-        options=["All Orders", "Night Only (00:00-04:00)", "Day Only"],
-        index=0
-    )
-    
-    st.sidebar.markdown("---")
-    st.sidebar.info("**Night Definition**: Orders placed between 00:00 and 04:00 IST")
-    st.sidebar.info("**Launch Date**: September 28, 2026")
+    with st.sidebar:
+        st.markdown("### 🎛️ Dashboard Controls")
+        st.markdown("---")
+        
+        # City filter with dark theme
+        st.markdown("#### 🏙️ Filter by City")
+        cities = data['city_distribution']['city'].unique().tolist()
+        selected_cities = st.multiselect(
+            "Select cities",
+            options=cities,
+            default=cities,
+            label_visibility="collapsed"
+        )
+        
+        st.markdown("---")
+        
+        # Period filter
+        st.markdown("#### ⏰ Time Period")
+        period_filter = st.radio(
+            "Select time period",
+            options=["All Orders", "Night Only (00:00-04:00)", "Day Only"],
+            index=0,
+            label_visibility="collapsed"
+        )
+        
+        st.markdown("---")
+        
+        # Info sections
+        st.info("**Night Definition**  \nOrders placed between 00:00 and 04:00 IST")
+        st.info("**Launch Date**  \nSeptember 28, 2026")
+        st.info("**Data Coverage**  \n16 weeks | 4 cities | 316,981 orders")
+        
+        st.markdown("---")
+        
+        # Footer
+        st.markdown("""
+        <div style="text-align: center; padding: 1rem 0; color: #8B949E; font-size: 0.85rem;">
+            <strong>SQL-First Architecture</strong><br>
+            Independently Audited<br>
+            December 2026
+        </div>
+        """, unsafe_allow_html=True)
     
     # =================================================================
     # TAB NAVIGATION
@@ -818,3 +1071,29 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+
+def get_dark_plotly_layout():
+    """Get consistent dark theme layout for Plotly charts."""
+    return dict(
+        template="plotly_dark",
+        paper_bgcolor='#161B22',
+        plot_bgcolor='#0E1117',
+        font=dict(color='#E6EDF3', family='Arial, sans-serif'),
+        title_font=dict(size=20, color='#58A6FF'),
+        xaxis=dict(
+            gridcolor='#30363D',
+            linecolor='#30363D',
+            tickfont=dict(color='#8B949E')
+        ),
+        yaxis=dict(
+            gridcolor='#30363D',
+            linecolor='#30363D',
+            tickfont=dict(color='#8B949E')
+        ),
+        hoverlabel=dict(
+            bgcolor='#1C2128',
+            font_size=13,
+            font_family="Arial"
+        )
+    )
