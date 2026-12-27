@@ -150,55 +150,68 @@ st.markdown("""
         margin-bottom: 1rem;
     }
     
-    /* ===== TABS ===== */
+    /* ===== TABS - PILL STYLE ===== */
     .stTabs [data-baseweb="tab-list"] {
-        gap: 8px;
-        background: var(--bg-secondary);
-        padding: 8px;
-        border-radius: 12px;
-        border: 1px solid var(--border);
-    }
-    
-    .stTabs [data-baseweb="tab"] {
-        height: 50px;
+        gap: 12px;
         background: transparent;
-        border-radius: 8px;
-        color: #58A6FF !important;
-        font-weight: 600;
-        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        padding: 12px 0;
+        border-radius: 0;
         border: none;
+        justify-content: center;
     }
     
-    .stTabs [data-baseweb="tab"]:hover {
-        background: rgba(88, 166, 255, 0.1);
-        color: #79C0FF !important;
-        transform: translateY(-2px);
-    }
-    
-    .stTabs [aria-selected="true"] {
-        background: linear-gradient(135deg, var(--accent-primary) 0%, var(--accent-secondary) 100%);
+    /* Pill-style buttons for unselected tabs */
+    .stTabs [data-baseweb="tab"] {
+        height: 48px;
+        background: rgba(88, 166, 255, 0.15);
+        border-radius: 25px;
         color: #FFFFFF !important;
-        box-shadow: 0 4px 12px rgba(88, 166, 255, 0.3);
+        font-weight: 600;
+        font-size: 0.95rem;
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        border: 2px solid rgba(88, 166, 255, 0.3);
+        padding: 0 24px;
+        min-width: 140px;
     }
     
-    /* Tab text - Unselected tabs are light blue, selected are white */
+    /* Hover state for unselected pills */
+    .stTabs [data-baseweb="tab"]:hover {
+        background: rgba(88, 166, 255, 0.25);
+        border-color: #58A6FF;
+        color: #FFFFFF !important;
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(88, 166, 255, 0.4);
+    }
+    
+    /* Selected pill - solid blue gradient */
+    .stTabs [aria-selected="true"] {
+        background: linear-gradient(135deg, #58A6FF 0%, #1F6FEB 100%);
+        color: #FFFFFF !important;
+        border: 2px solid #58A6FF;
+        box-shadow: 0 4px 16px rgba(88, 166, 255, 0.5);
+        transform: scale(1.05);
+    }
+    
+    /* Tab text - ALL WHITE for maximum visibility */
     .stTabs [data-baseweb="tab"] *,
     .stTabs [data-baseweb="tab"] * * {
-        color: #58A6FF !important;
-        fill: #58A6FF !important;
+        color: #FFFFFF !important;
+        fill: #FFFFFF !important;
+        font-weight: 600 !important;
     }
     
     .stTabs [aria-selected="true"] *,
     .stTabs [aria-selected="true"] * * {
         color: #FFFFFF !important;
         fill: #FFFFFF !important;
+        font-weight: 700 !important;
     }
     
-    /* Hover state text - brighter blue */
+    /* Hover state text - white */
     .stTabs [data-baseweb="tab"]:hover *,
     .stTabs [data-baseweb="tab"]:hover * * {
-        color: #79C0FF !important;
-        fill: #79C0FF !important;
+        color: #FFFFFF !important;
+        fill: #FFFFFF !important;
     }
     
     .stTabs [data-baseweb="tab-panel"] {
@@ -604,49 +617,54 @@ def main():
         "📊 Summary"
     ])
     
-    # Additional CSS to force tab text colors: unselected = light blue, selected = white
+    # Additional CSS for pill-style navigation with white text
     st.markdown("""
     <style>
-        /* Unselected tabs - light blue */
+        /* PILL BUTTONS - All text white for maximum visibility */
         button[data-baseweb="tab"] {
-            color: #58A6FF !important;
+            background: rgba(88, 166, 255, 0.15) !important;
+            border: 2px solid rgba(88, 166, 255, 0.3) !important;
+            border-radius: 25px !important;
+            color: #FFFFFF !important;
+            font-weight: 600 !important;
         }
         
-        button[data-baseweb="tab"] > div {
-            color: #58A6FF !important;
-        }
-        
-        button[data-baseweb="tab"] p {
-            color: #58A6FF !important;
+        button[data-baseweb="tab"] > div,
+        button[data-baseweb="tab"] p,
+        button[data-baseweb="tab"] span {
+            color: #FFFFFF !important;
         }
         
         div[data-baseweb="tab-list"] button {
-            color: #58A6FF !important;
+            color: #FFFFFF !important;
         }
         
         div[data-baseweb="tab-list"] button div {
-            color: #58A6FF !important;
+            color: #FFFFFF !important;
         }
         
-        /* Selected tab - white */
+        /* Selected pill - solid gradient */
         button[data-baseweb="tab"][aria-selected="true"] {
+            background: linear-gradient(135deg, #58A6FF 0%, #1F6FEB 100%) !important;
+            border: 2px solid #58A6FF !important;
+            color: #FFFFFF !important;
+            font-weight: 700 !important;
+        }
+        
+        button[data-baseweb="tab"][aria-selected="true"] > div,
+        button[data-baseweb="tab"][aria-selected="true"] p,
+        button[data-baseweb="tab"][aria-selected="true"] span {
             color: #FFFFFF !important;
         }
         
-        button[data-baseweb="tab"][aria-selected="true"] > div {
-            color: #FFFFFF !important;
+        /* Hover effect */
+        button[data-baseweb="tab"]:hover {
+            background: rgba(88, 166, 255, 0.25) !important;
+            border-color: #58A6FF !important;
         }
         
-        button[data-baseweb="tab"][aria-selected="true"] p {
-            color: #FFFFFF !important;
-        }
-        
-        /* Target the actual text content */
-        [data-baseweb="tab-list"] [data-baseweb="tab"] [data-testid="stMarkdownContainer"] {
-            color: #58A6FF !important;
-        }
-        
-        [data-baseweb="tab-list"] [data-baseweb="tab"][aria-selected="true"] [data-testid="stMarkdownContainer"] {
+        /* Target all text content */
+        [data-baseweb="tab-list"] [data-baseweb="tab"] * {
             color: #FFFFFF !important;
         }
     </style>
