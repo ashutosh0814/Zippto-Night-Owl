@@ -93,6 +93,15 @@ st.markdown("""
         background: var(--bg-tertiary);
     }
     
+    /* Radio button text labels - make them white */
+    [data-testid="stSidebar"] .stRadio label[data-baseweb="radio"] span {
+        color: #E6EDF3 !important;
+    }
+    
+    [data-testid="stSidebar"] .stRadio div[role="radiogroup"] label {
+        color: #E6EDF3 !important;
+    }
+    
     /* Info boxes in sidebar */
     [data-testid="stSidebar"] .stAlert {
         background: rgba(88, 166, 255, 0.1);
@@ -154,7 +163,7 @@ st.markdown("""
         height: 50px;
         background: transparent;
         border-radius: 8px;
-        color: var(--text-secondary);
+        color: #E6EDF3 !important;
         font-weight: 600;
         transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
         border: none;
@@ -162,7 +171,7 @@ st.markdown("""
     
     .stTabs [data-baseweb="tab"]:hover {
         background: rgba(88, 166, 255, 0.1);
-        color: var(--accent-primary);
+        color: #58A6FF !important;
         transform: translateY(-2px);
     }
     
@@ -170,6 +179,15 @@ st.markdown("""
         background: linear-gradient(135deg, var(--accent-primary) 0%, var(--accent-secondary) 100%);
         color: white !important;
         box-shadow: 0 4px 12px rgba(88, 166, 255, 0.3);
+    }
+    
+    /* Tab text - force white color */
+    .stTabs [data-baseweb="tab"] button {
+        color: #E6EDF3 !important;
+    }
+    
+    .stTabs [aria-selected="true"] button {
+        color: white !important;
     }
     
     .stTabs [data-baseweb="tab-panel"] {
@@ -395,6 +413,22 @@ st.markdown("""
     
     .stMarkdown h1, .stMarkdown h2, .stMarkdown h3 {
         color: var(--text-primary);
+    }
+    
+    /* All text inputs and labels */
+    label, .stSelectbox label, .stMultiSelect label, .stRadio label {
+        color: #E6EDF3 !important;
+    }
+    
+    /* Dropdown and select text */
+    .stSelectbox div[data-baseweb="select"] span,
+    .stMultiSelect div[data-baseweb="select"] span {
+        color: #E6EDF3 !important;
+    }
+    
+    /* Ensure all button text is visible */
+    button {
+        color: #E6EDF3 !important;
     }
     
     /* Divider */
