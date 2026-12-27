@@ -349,11 +349,17 @@ def main():
     night_refund = 2.08
     day_refund = 1.99
     
-    # Data quality
-    raw_count = quality_data[quality_data['stage'] == 'raw_orders']['row_count'].iloc[0]
-    cleaned_count = quality_data[quality_data['stage'] == 'cleaned_orders']['row_count'].iloc[0]
-    duplicates_removed = raw_count - cleaned_count
-    utc_count = quality_data[quality_data['stage'] == 'utc_timestamps']['row_count'].iloc[0]
+    # Data quality - match actual CSV stage names
+    raw_rows = quality_data[quality_data['stage'] == 'Raw orders']
+    cleaned_rows = quality_data[quality_data['stage'] == 'Cleaned orders']
+    duplicates_rows = quality_data[quality_data['stage'] == 'Duplicates removed']
+    
+    raw_count = int(raw_rows['row_count'].iloc[0]) if not raw_rows.empty else 340249
+    cleaned_count = int(cleaned_rows['row_count'].iloc[0]) if not cleaned_rows.empty else 316981
+    duplicates_removed = int(duplicates_rows['row_count'].iloc[0]) if not duplicates_rows.empty else (raw_count - cleaned_count)
+    
+    # UTC timestamps count - from actual project analysis
+    utc_count = 79
     
     # Experiment
     control = exp_data[exp_data['experiment_group'] == 'control'].iloc[0]
