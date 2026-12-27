@@ -181,28 +181,24 @@ st.markdown("""
         box-shadow: 0 4px 12px rgba(88, 166, 255, 0.3);
     }
     
-    /* Tab text - force bright white color on all parts */
-    .stTabs [data-baseweb="tab"] button,
-    .stTabs [data-baseweb="tab"] button div,
-    .stTabs [data-baseweb="tab"] button p,
-    .stTabs [data-baseweb="tab"] span,
-    .stTabs [data-baseweb="tab"] div {
+    /* Tab text - NUCLEAR OPTION - force white on everything inside tabs */
+    .stTabs [data-baseweb="tab"] *,
+    .stTabs [data-baseweb="tab"] * * {
         color: #FFFFFF !important;
+        fill: #FFFFFF !important;
     }
     
-    .stTabs [aria-selected="true"] button,
-    .stTabs [aria-selected="true"] button div,
-    .stTabs [aria-selected="true"] button p,
-    .stTabs [aria-selected="true"] span,
-    .stTabs [aria-selected="true"] div {
+    .stTabs [aria-selected="true"] *,
+    .stTabs [aria-selected="true"] * * {
         color: #FFFFFF !important;
+        fill: #FFFFFF !important;
     }
     
     /* Hover state text */
-    .stTabs [data-baseweb="tab"]:hover button,
-    .stTabs [data-baseweb="tab"]:hover span,
-    .stTabs [data-baseweb="tab"]:hover div {
+    .stTabs [data-baseweb="tab"]:hover *,
+    .stTabs [data-baseweb="tab"]:hover * * {
         color: #58A6FF !important;
+        fill: #58A6FF !important;
     }
     
     .stTabs [data-baseweb="tab-panel"] {
@@ -607,6 +603,37 @@ def main():
         "✅ Data Quality",
         "📊 Summary"
     ])
+    
+    # Additional CSS to force tab text to be visible
+    st.markdown("""
+    <style>
+        /* SUPER AGGRESSIVE TAB TEXT STYLING */
+        button[data-baseweb="tab"] {
+            color: #FFFFFF !important;
+        }
+        
+        button[data-baseweb="tab"] > div {
+            color: #FFFFFF !important;
+        }
+        
+        button[data-baseweb="tab"] p {
+            color: #FFFFFF !important;
+        }
+        
+        div[data-baseweb="tab-list"] button {
+            color: #FFFFFF !important;
+        }
+        
+        div[data-baseweb="tab-list"] button div {
+            color: #FFFFFF !important;
+        }
+        
+        /* Target the actual text content */
+        [data-baseweb="tab-list"] [data-baseweb="tab"] [data-testid="stMarkdownContainer"] {
+            color: #FFFFFF !important;
+        }
+    </style>
+    """, unsafe_allow_html=True)
     
     
     # =================================================================
