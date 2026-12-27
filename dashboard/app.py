@@ -163,7 +163,7 @@ st.markdown("""
         height: 50px;
         background: transparent;
         border-radius: 8px;
-        color: #FFFFFF !important;
+        color: #58A6FF !important;
         font-weight: 600;
         transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
         border: none;
@@ -171,7 +171,7 @@ st.markdown("""
     
     .stTabs [data-baseweb="tab"]:hover {
         background: rgba(88, 166, 255, 0.1);
-        color: #58A6FF !important;
+        color: #79C0FF !important;
         transform: translateY(-2px);
     }
     
@@ -181,11 +181,11 @@ st.markdown("""
         box-shadow: 0 4px 12px rgba(88, 166, 255, 0.3);
     }
     
-    /* Tab text - NUCLEAR OPTION - force white on everything inside tabs */
+    /* Tab text - Unselected tabs are light blue, selected are white */
     .stTabs [data-baseweb="tab"] *,
     .stTabs [data-baseweb="tab"] * * {
-        color: #FFFFFF !important;
-        fill: #FFFFFF !important;
+        color: #58A6FF !important;
+        fill: #58A6FF !important;
     }
     
     .stTabs [aria-selected="true"] *,
@@ -194,11 +194,11 @@ st.markdown("""
         fill: #FFFFFF !important;
     }
     
-    /* Hover state text */
+    /* Hover state text - brighter blue */
     .stTabs [data-baseweb="tab"]:hover *,
     .stTabs [data-baseweb="tab"]:hover * * {
-        color: #58A6FF !important;
-        fill: #58A6FF !important;
+        color: #79C0FF !important;
+        fill: #79C0FF !important;
     }
     
     .stTabs [data-baseweb="tab-panel"] {
@@ -604,32 +604,49 @@ def main():
         "📊 Summary"
     ])
     
-    # Additional CSS to force tab text to be visible
+    # Additional CSS to force tab text colors: unselected = light blue, selected = white
     st.markdown("""
     <style>
-        /* SUPER AGGRESSIVE TAB TEXT STYLING */
+        /* Unselected tabs - light blue */
         button[data-baseweb="tab"] {
-            color: #FFFFFF !important;
+            color: #58A6FF !important;
         }
         
         button[data-baseweb="tab"] > div {
-            color: #FFFFFF !important;
+            color: #58A6FF !important;
         }
         
         button[data-baseweb="tab"] p {
-            color: #FFFFFF !important;
+            color: #58A6FF !important;
         }
         
         div[data-baseweb="tab-list"] button {
-            color: #FFFFFF !important;
+            color: #58A6FF !important;
         }
         
         div[data-baseweb="tab-list"] button div {
+            color: #58A6FF !important;
+        }
+        
+        /* Selected tab - white */
+        button[data-baseweb="tab"][aria-selected="true"] {
+            color: #FFFFFF !important;
+        }
+        
+        button[data-baseweb="tab"][aria-selected="true"] > div {
+            color: #FFFFFF !important;
+        }
+        
+        button[data-baseweb="tab"][aria-selected="true"] p {
             color: #FFFFFF !important;
         }
         
         /* Target the actual text content */
         [data-baseweb="tab-list"] [data-baseweb="tab"] [data-testid="stMarkdownContainer"] {
+            color: #58A6FF !important;
+        }
+        
+        [data-baseweb="tab-list"] [data-baseweb="tab"][aria-selected="true"] [data-testid="stMarkdownContainer"] {
             color: #FFFFFF !important;
         }
     </style>
